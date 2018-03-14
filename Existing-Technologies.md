@@ -1,10 +1,23 @@
+## File systems / File sharing protocols
+
 - [[IPFS]]
 - [[Sia]]
-- [[Ethereum Name Service]]
-- [[Ethereum Swarm|Swarm]]
+- [[FileCoin]]
+- [[BitTorrent]]
+
+## Name resolution systems
+
 - [[IPNS]]
-- [[BItTorrent]]
+- [[Ethereum Name Service]]
 - [[NameCoin]]
+
+## Complete services
+
 - [[ZeroNet]]
 - [[Substratum]]
+
+## Uncategorized
+
+- [[Ethereum Swarm|Swarm]]
 - [[MaidSafe]]
+- [[Storj]]
