@@ -2,7 +2,7 @@
 
 - [[IPFS]]
 - [[Sia]]
-- [[FileCoin]]
+- [[Filecoin]]
 - [[BitTorrent]]
 
 ## Name resolution systems
