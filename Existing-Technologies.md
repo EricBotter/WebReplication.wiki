@@ -9,7 +9,7 @@
 
 - [[IPNS]]
 - [[Ethereum Name Service]]
-- [[NameCoin]]
+- [[Namecoin]]
 
 ## Complete services
 
