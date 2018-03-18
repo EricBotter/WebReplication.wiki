@@ -13,4 +13,4 @@ Sadly, an IPNS address is also a hash, used to verify the validity of the conten
 
 # Resources
 
-- Note 1: [https://discuss.ipfs.io/t/confusion-about-ipns/1414]
+- Note 1: https://discuss.ipfs.io/t/confusion-about-ipns/1414
