@@ -1,6 +1,6 @@
 # Filecoin
 
-*Note*: This information is mostly based on third-party summaries, and not from the official website/white paper.
+**Note**: This information is mostly based on third-party summaries, and not from the official website/white paper.
 
 Filecoin is a decentralized storage network that turns cloud storage into an algorithmic market. The market runs on a blockchain with a native protocol token (also called Filecoin), which miners earn by providing storage to clients. Conversely, clients spend FileCoin hiring miners to store or distribute data.
 
