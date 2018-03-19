@@ -2,6 +2,61 @@
 
 The InterPlanetary File System (IPFS for short) is a peer-to-peer distributed file system that seeks to connect all computing devices with the same system of files.
 
+## IPFS design and architecture
+
+The IPFS Protocol is divided into 7 sub-protocols, each one responsible for different functionality:
+
+1. **Identities**: `manage node identity generation and verification`
+2. **Network**: this handles communication between nodes, using many network protocols underneath
+3. **Routing**: keeps information to locate peers and objects in the system
+4. **Exchange**: this is used to distribute content throughout the network
+5. **Objects**: represents aribtrary data structures, let it be files or other objects
+6. **Files**: the file system hierarchy
+7. **Naming**: a mutable name system
+
+### Identities
+
+
+
+### Network
+
+
+
+### Routing
+
+
+
+### Exchange
+
+
+
+### Objects
+
+
+
+### Files
+
+
+
+### Naming
+
+
+
+## Classification
+
+- **System scope**: IPFS is a **file system**. It is also publicly distributed, meaning that the contents of the file system are shared between multiple components and are readable by anyone.
+
+- **Trust level**:
+
+- **Replication technique**: IPFS has **opportunistic replication**. Content is not replicated automatically: instead, IPFS nodes only obtain and share content that they are interested in.
+Nodes are allowed to cache content indefinetely.
+
+- **Underlying technology**: IPFS uses generalized **Merkle DAG** as its main data structure. This allows content to be verified by a cryptographic hash, which is also used to identify (or address) the content.
+
+- **Usability**: IPFS has many clients, which can act as simple agents (allow interaction only through their interface), mount IPFS as a directory in a standard filesystem through FUSE, or allow access through unrelated protocols, such as HTTP (they are called gateways in this case).
+
+## Summary
+
 IPFS is content-addressed, which means that content is identified through a cryptographic hash of itself; this allows content to be identified and verified by the same string (the hash of the content).
 
 IPFS is permanent and versioned. IPFS is based on a generalized Merkle DAG, which allows version tracking, similar to Git (which is based on the same data structure). This versioning also allows permanent storage of content.
