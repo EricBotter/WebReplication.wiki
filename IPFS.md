@@ -32,11 +32,32 @@ Similarly to hash functions, IPFS uses the *multiaddr* format to represent addre
 
 ### Routing
 
-
+The routing system in IPFS is used to find other peers' network addresses and peers who can serve the needed objects.
+Routing in IPFS is based on a custom DHT that combines features from both the Coral DHT and the S/Kademlia DHT, but can again be adapted to different use cases (for example, it can use static hash tables in local networks).
 
 ### Exchange
 
+IPFS uses a custom built protocol to exchange data: BitSwap.
+BitSwap is inspired by BitTorrent, but instead of splitting block exchange between different torrents, IPFS has a global "marketplace" where each block could be exchanged.
 
+Each node in IPFS has a `have_list`, a list of blocks already owned by the node, and a `want_list`, a list of blocks that the node wants to acquire.
+It may happen (and is often the case) that a peer needs a block (i.e. that block is in its `want_list`) and that none of its neighbors has it.
+In this case, a node is allowed to search a block for some other peer and to send it, expecting that peer to return the favor.
+But, it may happen that a node just ask for blocks without ever sharing any data (this is called a *leecher* node).
+To avoid this, peers track a "balance" with other nodes that have debts and send a block to those peers probabilistically, according to some function, called the *strategy*.
+If a node refuses to send a block to another peer, it also ignores that peer's requests for some time (10 seconds by default).
+
+There is no predefined strategy in IPFS, instead different clients might implement different strategies.
+Since the strategy is fundamental for the performance and efficiency of the block exchanges, it must be chosen carefully.
+Ideally, a strategy should aim to:
+1. maximize the performance of trades for the node and the whole network;
+2. prefernt leechers from exploiting the network;
+3. be both effective and resistant to other, possibly unknown strategies;
+4. be forgiving to trusted peers.
+
+Instead of having a public global ledger that keeps track of debts (or credits) of every single node in the network (implemented with a blockchain for example), each node keeps its own ledger.
+
+When peers connect to each other, they first exchange their ledgers. If they don't match 
 
 ### Objects
 
@@ -59,7 +80,9 @@ Similarly to hash functions, IPFS uses the *multiaddr* format to represent addre
 - **Replication technique**: IPFS has **opportunistic replication**. Content is not replicated automatically: instead, IPFS nodes only obtain and share content that they are interested in.
 Nodes are allowed to cache content indefinetely.
 
-- **Underlying technology**: IPFS uses generalized **Merkle DAG** as its main data structure. This allows content to be verified by a cryptographic hash, which is also used to identify (or address) the content.
+- **Underlying technology**: IPFS uses generalized **Merkle DAG** as its main data structure.
+This allows content to be verified by a cryptographic hash, which is also used to identify (or address) the content.
+Routing in IPFS is based on a *Distributed Hash Table* by default.
 
 - **Usability**: IPFS has many clients, which can act as simple agents (allow interaction only through their interface), mount IPFS as a directory in a standard filesystem through FUSE, or allow access through unrelated protocols, such as HTTP (they are called gateways in this case).
 
