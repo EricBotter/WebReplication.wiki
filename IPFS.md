@@ -6,21 +6,29 @@ The InterPlanetary File System (IPFS for short) is a peer-to-peer distributed fi
 
 The IPFS Protocol is divided into 7 sub-protocols, each one responsible for different functionality:
 
-1. **Identities**: `manage node identity generation and verification`
-2. **Network**: this handles communication between nodes, using many network protocols underneath
-3. **Routing**: keeps information to locate peers and objects in the system
-4. **Exchange**: this is used to distribute content throughout the network
-5. **Objects**: represents aribtrary data structures, let it be files or other objects
-6. **Files**: the file system hierarchy
-7. **Naming**: a mutable name system
+1. **Identities**: allows to identify and manage nodes within the network;
+2. **Network**: this handles communication between nodes, using many network protocols underneath;
+3. **Routing**: keeps information to locate peers and objects in the system;
+4. **Exchange**: this is used to distribute content throughout the network;
+5. **Objects**: represents aribtrary data structures, let it be files or other objects;
+6. **Files**: the file system hierarchy;
+7. **Naming**: a mutable name system.
 
 ### Identities
 
+Each node in IPFS has a public and private key. Nodes are identified by a NodeId, which is a cryptographic hash of the owner's public key.
 
+IPFS does not limit itself to a particular cryptographic set of functions, instead, to represent hashes, it uses a format called *multihash*, which allows for many protocols.
+A multihash has a header, which specifies the hash function used and the length of the digest, followed by the digest itself.
 
 ### Network
 
+IPFS networking is very flexible, allowing for many combinations of underlying protocols to be used.
+For transport, IPFS is best suited for `WebRTC DataChannels` or `uTP`.
+If IPFS is used on a non-reliable transport protocol, IPFS can provide reliability by adding uTP or SCTP on top of the used protocol.
+IPFS also implements optional integrity (checksum checks) and authenticity (HMAC) features. 
 
+Similarly to hash functions, IPFS uses the *multiaddr* format to represent addresses and their associated protocol.
 
 ### Routing
 
