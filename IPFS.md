@@ -45,19 +45,34 @@ It may happen (and is often the case) that a peer needs a block (i.e. that block
 In this case, a node is allowed to search a block for some other peer and to send it, expecting that peer to return the favor.
 But, it may happen that a node just ask for blocks without ever sharing any data (this is called a *leecher* node).
 To avoid this, peers track a "balance" with other nodes that have debts and send a block to those peers probabilistically, according to some function, called the *strategy*.
-If a node refuses to send a block to another peer, it also ignores that peer's requests for some time (10 seconds by default).
 
 There is no predefined strategy in IPFS, instead different clients might implement different strategies.
 Since the strategy is fundamental for the performance and efficiency of the block exchanges, it must be chosen carefully.
 Ideally, a strategy should aim to:
 1. maximize the performance of trades for the node and the whole network;
-2. prefernt leechers from exploiting the network;
+2. prevent leechers from exploiting the network;
 3. be both effective and resistant to other, possibly unknown strategies;
 4. be forgiving to trusted peers.
 
 Instead of having a public global ledger that keeps track of debts (or credits) of every single node in the network (implemented with a blockchain for example), each node keeps its own ledger.
 
-When peers connect to each other, they first exchange their ledgers. If they don't match 
+When peers connect to each other, they first exchange their ledgers.
+If they don't match, the ledgers may be reset (but it can be considered as an attempt to cancel debts, so it's up to the nodes whether to reset the ledger or not).
+
+Once the legders have been verified (or rebuilt), the connection is open.
+Peers then advertise their `want_list` (this happens also every random amount of time or when the `want_list` changes).
+Peers store the `want_list`s of other peers and check if they have any block that is contained in the list.
+If so, they can choose to send it, according to their strategy.
+After the transfer is complete, the block is verified againts its multihash.
+If the hash matches, a confirmation is sent and the peers update their ledgers; otherwise, the other peer is either malfunctioning or performing an attack: this could lead to refusal of futher block trades.
+The node that successfully received the block moves it from the `want_list` to the `have_list`.
+<!-- TODO - finish this -->
+
+Some strategies can allow peers to ignore each other for a period of time (10 seconds is a proposed default).
+This can happen either when ledgers don't match, or when a peer decides to not send a block to another peer (possibly because of too much pre-existing debt).
+Other custom strategies might ignore peers for other reasons.
+
+
 
 ### Objects
 
@@ -75,7 +90,11 @@ When peers connect to each other, they first exchange their ledgers. If they don
 
 - **System scope**: IPFS is a **file system**. It is also publicly distributed, meaning that the contents of the file system are shared between multiple components and are readable by anyone.
 
-- **Trust level**:
+- **Trust level**: The amount of trust required in nodes for IPFS to function is difficult to determine.
+You could have two perspectives on this: from the point of view of a node, IPFS always functions, even without other trusted nodes.
+You could also look at what function you are trying to accomplish. If you want to obtain a block that you don't own, you need to find that block, and that requires some trusted nodes in the network to effectively perform node discovery.
+As for block transfer, all that is needed to successfully obtain a valid (verifiable) block is one node.
+Once that node is found, the block can be obtained and verified against its public key (which is known, given that it's part of the address of the block).
 
 - **Replication technique**: IPFS has **opportunistic replication**. Content is not replicated automatically: instead, IPFS nodes only obtain and share content that they are interested in.
 Nodes are allowed to cache content indefinetely.
