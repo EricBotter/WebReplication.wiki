@@ -90,6 +90,10 @@ Other custom strategies might ignore peers for other reasons.
 
 - **System scope**: IPFS is a **file system**. It is also publicly distributed, meaning that the contents of the file system are shared between multiple components and are readable by anyone.
 
+- **Underlying technology**: IPFS uses generalized **Merkle DAG** as its main data structure.
+This allows content to be verified by a cryptographic hash, which is also used to identify (or address) the content.
+Routing in IPFS is based on a *Distributed Hash Table* by default.
+
 - **Trust level**: The amount of trust required in nodes for IPFS to function is difficult to determine.
 You could have two perspectives on this: from the point of view of a node, IPFS always functions, even without other trusted nodes.
 You could also look at what function you are trying to accomplish. If you want to obtain a block that you don't own, you need to find that block, and that requires some trusted nodes in the network to effectively perform node discovery.
@@ -99,11 +103,7 @@ Once that node is found, the block can be obtained and verified against its publ
 - **Replication technique**: IPFS has **opportunistic replication**. Content is not replicated automatically: instead, IPFS nodes only obtain and share content that they are interested in.
 Nodes are allowed to cache content indefinetely.
 
-- **Underlying technology**: IPFS uses generalized **Merkle DAG** as its main data structure.
-This allows content to be verified by a cryptographic hash, which is also used to identify (or address) the content.
-Routing in IPFS is based on a *Distributed Hash Table* by default.
-
-- **Usability**: IPFS has many clients, which can act as simple agents (allow interaction only through their interface), mount IPFS as a directory in a standard filesystem through FUSE, or allow access through unrelated protocols, such as HTTP (they are called gateways in this case).
+<!--- **Usability**: IPFS has many clients, which can act as simple agents (allow interaction only through their interface), mount IPFS as a directory in a standard filesystem through FUSE, or allow access through unrelated protocols, such as HTTP (they are called gateways in this case).-->
 
 ## Summary
 
