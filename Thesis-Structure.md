@@ -20,6 +20,10 @@ With DHT explanation
 
 ## Swarm
 
+## Filecoin
+
+Especially for the two proofs
+
 # Naming
 
 Challenges of distributed naming, Zooko's Triangle

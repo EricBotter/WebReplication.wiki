@@ -14,8 +14,8 @@
 ## Complete services
 
 - [[ZeroNet]]
-- [[Substratum]]
 - [[Blockstack]]
+- [[Substratum]]
 
 ## Uncategorized
 
