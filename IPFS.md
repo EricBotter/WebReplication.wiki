@@ -66,13 +66,17 @@ If so, they can choose to send it, according to their strategy.
 After the transfer is complete, the block is verified againts its multihash.
 If the hash matches, a confirmation is sent and the peers update their ledgers; otherwise, the other peer is either malfunctioning or performing an attack: this could lead to refusal of futher block trades.
 The node that successfully received the block moves it from the `want_list` to the `have_list`.
-<!-- TODO - finish this -->
+
+After exchanging blocks, peer can close the connection. A connection should be closed on two conditions:
+- There has been no communication over a period of time, and the peers may reconnect immediately;
+- The node is leaving the network (client being shut down) and the peers should not reconnect.
 
 Some strategies can allow peers to ignore each other for a period of time (10 seconds is a proposed default).
 This can happen either when ledgers don't match, or when a peer decides to not send a block to another peer (possibly because of too much pre-existing debt).
 Other custom strategies might ignore peers for other reasons.
 
-
+Although each connection start with the ledger synchronization, if a peer receives a block it might want to keep it if it's needed and valid.
+The peer that received the block will always try to reset the connection by sending the 'closing connection by timeout' message.
 
 ### Objects
 

@@ -1,6 +1,6 @@
 # ZeroNet
 
-ZeroNet is a Decentralized web platform using Bitcoin-like cryptography and BitTorrent network.
+ZeroNet is a decentralized web platform using Bitcoin-like cryptography and BitTorrent network.
 
 ZeroNet offers no hosting costs, is impossible to shut down and has no single point of failure.
 
@@ -30,7 +30,7 @@ ZeroNet is content addressed, meaning that sites have the public key of the webs
 - **System scope**: ZeroNet is a full-fleged service very similar to the Web.
 It can be accessed directly from a state-of-the-art browser, since it acts like a local Web server.
 Web requests are taken from the browser and interpreted by the client which fetches the websites from the ZeroNet network.
-- **Underlying technology**: ZeroNet is based on [[BitTorrent]] for file transfer, and on [[Namecoin]] for optional name resolution.
+- **Underlying technology**: ZeroNet is based on [[BitTorrent]] for file transfer, and on [[Namecoin]] for optional domain name resolution.
 - **Trust level**: Since ZeroNet is based on BitTorrent, it inherits most of its assumptions on trust.
 The client needs to find a single BitTorrent peer that has the data and is willing to share it: the data can be verified using the `content.json` file, which itself is verified with the website address.
 Therefore, ZeroNet efefctively needs one trusted peer with the correct data.<br>

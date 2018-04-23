@@ -4,6 +4,7 @@
 - [[Sia]]
 - [[Filecoin]]
 - [[BitTorrent]]
+- [[Ethereum Swarm|Swarm]]
 
 ## Name resolution systems
 
@@ -19,6 +20,5 @@
 
 ## Uncategorized
 
-- [[Ethereum Swarm|Swarm]]
 - [[MaidSafe]]
 - [[Storj]]
