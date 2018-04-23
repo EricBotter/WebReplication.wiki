@@ -18,6 +18,8 @@ With DHT explanation
 
 ## IPFS
 
+## Swarm
+
 # Naming
 
 Challenges of distributed naming, Zooko's Triangle
@@ -31,8 +33,6 @@ Challenges of distributed naming, Zooko's Triangle
 ## ZeroNet
 
 ## Blockstack
-
-## Ethereum Swarm
 
 # The future
 
