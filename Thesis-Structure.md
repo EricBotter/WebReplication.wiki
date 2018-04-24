@@ -4,6 +4,12 @@
 
 Why do we need a decetralized web, and why is it happening now
 
+# Model and Definiion
+
+Definitions, Byzantine model, expectations from systems of this kind
+
+## Problems in the current web and tradeoffs with decentralizations
+
 # Storage
 
 Challenges of trustless distributed storage
